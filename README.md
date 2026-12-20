@@ -1,6 +1,6 @@
 # k-workflow-permissions
 
-K0958 · 令牌权限模型 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0958 · 令牌权限模型 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 CI 令牌最小权限裁决器，严格禁止工作流申请权限（none=0/read=1/write=2）超越仓库上限策略，且外部 fork 强制钳制为只读或无权限。
 
@@ -11,7 +11,7 @@ CI 令牌最小权限裁决器，严格禁止工作流申请权限（none=0/read
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import workflow_permissions;`：
 
 ```sh
-k add kense-labs/k-workflow-permissions --version "^0.1.0"
+k add kense-labs/k-workflow-permissions --version "^0.1.1"
 k lock
 k audit
 ```
