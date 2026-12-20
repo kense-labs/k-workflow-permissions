@@ -1,0 +1,8 @@
+{
+  "scope": "CI 令牌最小权限裁决器，严格禁止工作流申请权限（none=0/read=1/write=2）超越仓库上限策略，且外部 fork 强制钳制为只读或无权限。",
+  "domain": "申请权限 × 仓库上限 × fork 标志共 36 组最小权限裁决。",
+  "mutant": [
+    "    if req_level > effective_ceil {",
+    "    if req_level > repo_ceiling {"
+  ]
+}
