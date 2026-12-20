@@ -1,4 +1,4 @@
-namespace core;
+namespace workflow_permissions_core;
 
 import std;
 

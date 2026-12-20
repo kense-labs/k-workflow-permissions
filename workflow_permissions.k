@@ -1,7 +1,7 @@
 namespace workflow_permissions;
 
 import std;
-import .internal.core;
+import .internal.workflow_permissions_core;
 
 // level: 0=none, 1=read, 2=write
 struct PermDecision {
@@ -18,7 +18,7 @@ fn permissions_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn resolve_permissions(req_level: i64, repo_ceiling: i64, is_fork: bool) -> PermDecision {
-    if !core::valid_perm(req_level) || !core::valid_perm(repo_ceiling) {
+    if !workflow_permissions_core::valid_perm(req_level) || !workflow_permissions_core::valid_perm(repo_ceiling) {
         return PermDecision { ok: false, rc: 1, granted: 0 };
     }
     let effective_ceil = if is_fork && repo_ceiling > 1 { 1 } else { repo_ceiling };
