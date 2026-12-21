@@ -10,14 +10,14 @@ struct PermDecision {
     granted: i64  = 0,
 }
 
-fn permissions_diagnostic(rc: i64) -> const u8[:] {
+inline fn permissions_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_permission_level"; }
     if rc == 2 { return "requested_permission_exceeds_policy"; }
     return "unknown_error";
 }
 
-fn resolve_permissions(req_level: i64, repo_ceiling: i64, is_fork: bool) -> PermDecision {
+inline fn resolve_permissions(req_level: i64, repo_ceiling: i64, is_fork: bool) -> PermDecision {
     if !workflow_permissions_core::valid_perm(req_level) || !workflow_permissions_core::valid_perm(repo_ceiling) {
         return PermDecision { ok: false, rc: 1, granted: 0 };
     }
